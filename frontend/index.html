@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Frontend</h1>
+    <p>
+        India is a vast and diverse country located in South Asia, known for its rich cultural heritage, ancient history, and vibrant democracy. 
+        It is the seventh-largest country by land area and the most populous in the world, with over 1.4 billion people. 
+        India is a federal parliamentary republic made up of 28 states and 8 union territories, with New Delhi as its capital.
+        The country is characterized by a wide range of languages, religions, and traditions,
+        making it one of the most culturally pluralistic societies globally.
+    </p>
+    <button onclick="fetchData" >Call Backend</button>
+    <p id="response"></p>
+    <script>
+        function fetchData(){
+            fetch("http://127.0.0.1:5000/api")
+            .then(res=>res.json())
+            .then(data=> document.getElementById('response'.innerText=data.message)
+            .catch(err=>console.log(err))
+        
+        )
+
+        }
+    </script>
+</body>
+</html>

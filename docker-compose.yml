@@ -1,0 +1,35 @@
+
+
+services:
+  mysql:
+   image: mysql
+   container_name: mysql_container
+   environment: 
+    MYSQL_ROOT_PASSWORD: admin
+    MYSQL_DATABSE: flaskapp
+   ports:
+     - 3401:3401
+   networks:
+     - app-network
+
+  backend:
+    build: ./backend
+    ports:
+    - 5000:80
+    networks:
+    - app-network
+
+  frontend:
+   build: ./frontend
+   ports: 
+    - 9080:80
+   networks:
+    - app-network
+
+
+networks:
+ app-network:
+
+
+
+   
